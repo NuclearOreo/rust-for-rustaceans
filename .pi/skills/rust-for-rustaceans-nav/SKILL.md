@@ -74,10 +74,16 @@ several distinct topics gets several files — `foundation/borrowing/` has six.
 - `error_handling/propagating_errors/` — question_mark, from_and_into,
   try_blocks
 - `project_structure/features/` — defining_and_including, using_features
+- `project_structure/workspaces/` — layout, intra_workspace_dependencies
 
 Chapters 1–4 are complete. Chapter 5, *Project Structure*, is in progress:
-*Features* is done; **next is *Workspaces***, then project configuration,
-conditional compilation, and versioning, under `src/project_structure/`.
+*Features* and *Workspaces* are done; **next is *Project Configuration***,
+then conditional compilation and versioning, under `src/project_structure/`.
+The Workspaces section is model-level (the study crate stays a single package):
+Listing 5-4/5-5 are TOML text, `layout::WorkspaceCrate::rebuilds_for_change`
+models recompilation, and `intra_workspace_dependencies` uses stand-in modules
+(`foo_released`, `foo_workspace`, `one`) for the same-name/different-crate
+`E0308` demo.
 
 Chapter 5's `Cargo.toml` carries real, empty features for the Features demos:
 `default = ["extra-component"]`, `extra-component = []`, and

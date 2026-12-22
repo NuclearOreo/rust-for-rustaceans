@@ -15,12 +15,12 @@
 //! | Section | Directory | Status |
 //! | --- | --- | --- |
 //! | *Features* | [`features`] | covered: feature lists, default features, optional dependencies, `#[cfg]` and `cfg!` |
-//! | *Workspaces* | — | not started |
+//! | *Workspaces* | [`workspaces`] | covered: Listing 5-4/5-5, shared `Cargo.lock`/target, `-p`/`--workspace`, recompilation graph, path-vs-version duplicate types |
 //! | *Project Configuration* | — | not started |
 //! | *Conditional Compilation* | — | not started |
 //! | *Versioning* | — | not started |
 //!
-//! # Features are the one section with manifest state
+//! # Manifest state: Features and Workspaces
 //!
 //! The Features section is about how Cargo resolves build flags and how code
 //! reacts to them, so the study crate carries two real, empty features in its
@@ -39,5 +39,11 @@
 //! optional-dependency listings stay manifest snippets in
 //! [`features::defining_and_including`], but the feature-gating and default
 //! mechanics are exercised by the compiler for real.
+//!
+//! The Workspaces section stays at the model level: the study crate is a single
+//! package and adds no subcrates, so Listing 5-4 and Listing 5-5 are TOML text,
+//! while the recompilation graph and the duplicate-crate type mismatch are Rust
+//! models in [`workspaces`].
 
 pub mod features;
+pub mod workspaces;

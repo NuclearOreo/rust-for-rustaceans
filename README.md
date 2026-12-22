@@ -96,10 +96,14 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           └── try_blocks.rs           # Listing 4-2 skips cleanup; try { } is E0658; closure and labelled-block stand-ins
 │   └── project_structure/  # Ch. 5 — Project Structure
 │       ├── mod.rs
-│       └── features/     # "Features"
+│       ├── features/     # "Features"
+│       │   ├── mod.rs
+│       │   ├── defining_and_including.rs  # Listings 5-1–5-3; optional deps as features; union-of-dependents model
+│       │   └── using_features.rs           # #[cfg] placements, cfg!, non_exhaustive field, cfg-gated API
+│       └── workspaces/   # "Workspaces"
 │           ├── mod.rs
-│           ├── defining_and_including.rs  # Listings 5-1–5-3; optional deps as features; union-of-dependents model
-│           └── using_features.rs           # #[cfg] placements, cfg!, non_exhaustive field, cfg-gated API
+│           ├── layout.rs  # Listings 5-4/5-5; shared Cargo.lock/target; -p/--workspace; recompilation graph model
+│           └── intra_workspace_dependencies.rs  # path vs version; same-name foo::Type is E0308; CI both configs
 ├── book/
 │   ├── Rust_for_Rustaceans.md    # local copy of the book text (for reference/grepping)
 │   └── Rust_for_Rustaceans.pdf
@@ -181,7 +185,7 @@ Conventions used here:
 | 2 | Types | `src/types/` | ✅ *Types in Memory* · *Traits and Trait Bounds* · *Existential Types* |
 | 3 | Designing Interfaces | `src/designing_interfaces/` | ✅ *Unsurprising* · *Flexible* · *Obvious* · *Constrained* |
 | 4 | Error Handling | `src/error_handling/` | ✅ *Representing Errors* · *Propagating Errors* |
-| 5 | Project Structure | `src/project_structure/` | ⏳ *Features* |
+| 5 | Project Structure | `src/project_structure/` | ⏳ *Features* · *Workspaces* |
 | 6 | Testing | `src/testing/` | not started |
 | 7 | Macros | `src/macros/` | not started |
 | 8 | Asynchronous Programming | `src/asynchronous_programming/` | not started |
