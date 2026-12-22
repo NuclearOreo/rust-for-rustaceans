@@ -75,10 +75,12 @@ several distinct topics gets several files — `foundation/borrowing/` has six.
   try_blocks
 - `project_structure/features/` — defining_and_including, using_features
 - `project_structure/workspaces/` — layout, intra_workspace_dependencies
+- `project_structure/project_configuration/` — crate_metadata, patches,
+  profiles
 
 Chapters 1–4 are complete. Chapter 5, *Project Structure*, is in progress:
-*Features* and *Workspaces* are done; **next is *Project Configuration***,
-then conditional compilation and versioning, under `src/project_structure/`.
+*Features*, *Workspaces*, and *Project Configuration* are done; **next is
+*Conditional Compilation***, then versioning, under `src/project_structure/`.
 The Workspaces section is model-level (the study crate stays a single package):
 Listing 5-4/5-5 are TOML text, `layout::WorkspaceCrate::rebuilds_for_change`
 models recompilation, and `intra_workspace_dependencies` uses stand-in modules
@@ -87,11 +89,16 @@ models recompilation, and `intra_workspace_dependencies` uses stand-in modules
 
 Chapter 5's `Cargo.toml` carries real, empty features for the Features demos:
 `default = ["extra-component"]`, `extra-component = []`, and
-`extra-behavior = ["extra-component"]`. Verify the feature matrix as well as
-the default build: `cargo test --no-default-features` and
-`cargo test --all-features` (already clean once Features landed). Do not add
-optional dependencies for this section — chapters 1–7 remain dependency-free,
-so listing 5-1/5-2/5-3 manifests are TOML text, not crates.
+`extra-behavior = ["extra-component"]`. It also carries real `[package]`
+metadata for Project Configuration (`description`, `readme`, `publish = false`,
+`keywords`, `categories`, `exclude = ["book/"]`), asserted through
+`CARGO_PKG_*` env vars. Verify the feature matrix as well as the default build:
+`cargo test --no-default-features` and `cargo test --all-features`. Verify the
+profile demos under both profiles: `cargo test --release` (debug assertions and
+overflow checks are off there; the tests branch on `cfg!(debug_assertions)`).
+Do not add optional dependencies for this chapter — chapters 1–7 remain
+dependency-free, so listings 5-1/5-2/5-3/5-6/5-7/5-8 manifests are TOML text,
+not crates.
 
 The shape is uniform: `src/<chapter>/<section>/<topic>.rs`. `src/types/` is the
 chapter, and each `####` section of the book (`Types in Memory`, `Traits and
@@ -151,6 +158,7 @@ cargo test                  # three "test result: ok" lines: unit tests, then th
                             # runnable doctests, then the rest (mostly compile_fail)
 cargo test --no-default-features  # Ch. 5 feature matrix: study features off
 cargo test --all-features         # Ch. 5 feature matrix: every feature on
+cargo test --release              # Ch. 5 profiles: debug_assertions/overflow-checks off
 cargo clippy --all-targets  # must print zero warnings
 cargo doc --no-deps         # must print zero warnings (broken intra-doc links)
 ```

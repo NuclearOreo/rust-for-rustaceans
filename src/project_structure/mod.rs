@@ -16,11 +16,11 @@
 //! | --- | --- | --- |
 //! | *Features* | [`features`] | covered: feature lists, default features, optional dependencies, `#[cfg]` and `cfg!` |
 //! | *Workspaces* | [`workspaces`] | covered: Listing 5-4/5-5, shared `Cargo.lock`/target, `-p`/`--workspace`, recompilation graph, path-vs-version duplicate types |
-//! | *Project Configuration* | — | not started |
+//! | *Project Configuration* | [`project_configuration`] | covered: crate metadata via `CARGO_PKG_*`, `[patch]` major-version resolution, `[profile]` debug assertions/overflow checks, unwinding, profile overrides |
 //! | *Conditional Compilation* | — | not started |
 //! | *Versioning* | — | not started |
 //!
-//! # Manifest state: Features and Workspaces
+//! # Manifest state across Chapter 5
 //!
 //! The Features section is about how Cargo resolves build flags and how code
 //! reacts to them, so the study crate carries two real, empty features in its
@@ -44,6 +44,12 @@
 //! package and adds no subcrates, so Listing 5-4 and Listing 5-5 are TOML text,
 //! while the recompilation graph and the duplicate-crate type mismatch are Rust
 //! models in [`workspaces`].
+//!
+//! The Project Configuration section carries real `[package]` metadata in
+//! `Cargo.toml` (assertable through `CARGO_PKG_*`); the `[patch]` and `[profile]`
+//! listings stay TOML plus models/profile observations in
+//! [`project_configuration`].
 
 pub mod features;
+pub mod project_configuration;
 pub mod workspaces;

@@ -2,6 +2,12 @@
 name = "rust-for-rustaceans"
 version = "0.1.0"
 edition = "2024"
+description = "A hands-on study workspace for Rust for Rustaceans"
+readme = "README.md"
+publish = false
+keywords = ["rust", "book", "study"]
+categories = ["education"]
+exclude = ["book/"]
 
 [dependencies]
 

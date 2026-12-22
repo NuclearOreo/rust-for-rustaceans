@@ -100,10 +100,15 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │       │   ├── mod.rs
 │       │   ├── defining_and_including.rs  # Listings 5-1–5-3; optional deps as features; union-of-dependents model
 │       │   └── using_features.rs           # #[cfg] placements, cfg!, non_exhaustive field, cfg-gated API
-│       └── workspaces/   # "Workspaces"
+│       ├── workspaces/   # "Workspaces"
+│       │   ├── mod.rs
+│       │   ├── layout.rs  # Listings 5-4/5-5; shared Cargo.lock/target; -p/--workspace; recompilation graph model
+│       │   └── intra_workspace_dependencies.rs  # path vs version; same-name foo::Type is E0308; CI both configs
+│       └── project_configuration/  # "Project Configuration"
 │           ├── mod.rs
-│           ├── layout.rs  # Listings 5-4/5-5; shared Cargo.lock/target; -p/--workspace; recompilation graph model
-│           └── intra_workspace_dependencies.rs  # path vs version; same-name foo::Type is E0308; CI both configs
+│           ├── crate_metadata.rs  # description/readme/publish/keywords/categories/exclude; CARGO_PKG_* metadata demo
+│           ├── patches.rs  # Listings 5-6/5-7; patch major-version matching model; patches stay local to manifest
+│           └── profiles.rs  # Listing 5-8; opt-level/codegen-units/lto/debug/panic; dev vs release profile demos
 ├── book/
 │   ├── Rust_for_Rustaceans.md    # local copy of the book text (for reference/grepping)
 │   └── Rust_for_Rustaceans.pdf
@@ -138,6 +143,7 @@ cargo test ownership::            # run everything under one section
 cargo test foundation::           # run everything under one chapter
 cargo test --no-default-features  # Ch. 5 feature matrix: study features off
 cargo test --all-features         # Ch. 5 feature matrix: every study feature on
+cargo test --release              # Ch. 5 profiles: debug assertions and overflow checks off
 cargo run              # no-op: this is a library crate, there is no main()
 cargo clippy --all-targets        # lints (if clippy is installed)
 cargo doc --open       # browse generated docs for the crate
@@ -185,7 +191,7 @@ Conventions used here:
 | 2 | Types | `src/types/` | ✅ *Types in Memory* · *Traits and Trait Bounds* · *Existential Types* |
 | 3 | Designing Interfaces | `src/designing_interfaces/` | ✅ *Unsurprising* · *Flexible* · *Obvious* · *Constrained* |
 | 4 | Error Handling | `src/error_handling/` | ✅ *Representing Errors* · *Propagating Errors* |
-| 5 | Project Structure | `src/project_structure/` | ⏳ *Features* · *Workspaces* |
+| 5 | Project Structure | `src/project_structure/` | ⏳ *Features* · *Workspaces* · *Project Configuration* |
 | 6 | Testing | `src/testing/` | not started |
 | 7 | Macros | `src/macros/` | not started |
 | 8 | Asynchronous Programming | `src/asynchronous_programming/` | not started |
