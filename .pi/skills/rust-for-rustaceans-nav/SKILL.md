@@ -73,10 +73,19 @@ several distinct topics gets several files — `foundation/borrowing/` has six.
   special_error_cases
 - `error_handling/propagating_errors/` — question_mark, from_and_into,
   try_blocks
+- `project_structure/features/` — defining_and_including, using_features
 
-Chapters 1–4 are complete. **Next is Chapter 5, *Project Structure*** —
-features, workspaces, project configuration, conditional compilation, and
-versioning — under `src/project_structure/`.
+Chapters 1–4 are complete. Chapter 5, *Project Structure*, is in progress:
+*Features* is done; **next is *Workspaces***, then project configuration,
+conditional compilation, and versioning, under `src/project_structure/`.
+
+Chapter 5's `Cargo.toml` carries real, empty features for the Features demos:
+`default = ["extra-component"]`, `extra-component = []`, and
+`extra-behavior = ["extra-component"]`. Verify the feature matrix as well as
+the default build: `cargo test --no-default-features` and
+`cargo test --all-features` (already clean once Features landed). Do not add
+optional dependencies for this section — chapters 1–7 remain dependency-free,
+so listing 5-1/5-2/5-3 manifests are TOML text, not crates.
 
 The shape is uniform: `src/<chapter>/<section>/<topic>.rs`. `src/types/` is the
 chapter, and each `####` section of the book (`Types in Memory`, `Traits and
@@ -134,9 +143,14 @@ that calls it. File naming follows the topic, not the listing number.
 ```sh
 cargo test                  # three "test result: ok" lines: unit tests, then the
                             # runnable doctests, then the rest (mostly compile_fail)
+cargo test --no-default-features  # Ch. 5 feature matrix: study features off
+cargo test --all-features         # Ch. 5 feature matrix: every feature on
 cargo clippy --all-targets  # must print zero warnings
 cargo doc --no-deps         # must print zero warnings (broken intra-doc links)
 ```
+
+For chapter 5, also run clippy with `--all-features`; the feature-gated code
+must be warning-free too.
 
 All three clean is the definition of done. Note that clippy also runs the
 pedantic `missing_errors_doc` / `missing_panics_doc` lints that
@@ -264,6 +278,17 @@ cargo test --doc 2>&1 | grep "compile fail"   # list every rejected program
     `# Ok::<(), E>(())`, which makes the generated `main` return that type, or
     declare `fn main() -> Result<(), E>`. Both are used in
     `propagating_errors::question_mark`; `cargo test --doc` verifies them.
+15. **Feature-gated doctests come and go with the feature.** A doctest hosted
+    on an item behind `#[cfg(feature = "x")]` is only collected when `x` is
+    compiled in. A `compile_fail` doctest proving an item is *absent* must be
+    hosted on a `#[cfg(not(feature = "x"))]` item — otherwise it reverts to
+    "compiled successfully, but marked `compile_fail`" when the feature is on.
+    That is why `project_structure::features::using_features` has cfg(not)-guarded
+    doc hosts, and why doctest totals differ across `cargo test`,
+    `--no-default-features`, and `--all-features`. Also, `clippy::assertions_on_constants`
+    fires on `assert!(!cfg!(feature = …) || cfg!(feature = …))`; that constant
+    assertion *is* the feature-list implication demo, so allow it with a
+    comment instead of deleting the check.
 
 ## Error codes already in use
 
@@ -289,6 +314,7 @@ cargo test --doc 2>&1 | grep "compile fail"   # list every rejected program
 | `E0381` | use/borrow of a possibly-uninitialized binding |
 | `E0382` | use of moved value (only a *binding* moves — `let _ = x;` does not) |
 | `E0423` | unit-struct constructor removed by a private field (`let _ = Unit;`) |
+| `E0432` | unresolved import: a feature-gated function/re-export is absent when its feature is off |
 | `E0451` | field is private (`UnitWithPrivateField { _private: () }` from another crate; every field of the opaque `DecodeError`) |
 | `E0499` | two `&mut` at once |
 | `E0502` | shared and mutable borrow overlap |
@@ -301,14 +327,14 @@ cargo test --doc 2>&1 | grep "compile fail"   # list every rejected program
 | `E0594` | write through a `&` |
 | `E0596` | cannot borrow behind a `&`: `impl Trait for &T` delegating a `&mut self` method |
 | `E0597` | "does not live long enough"; also a missing `for<'a>` bound |
-| `E0599` | no method on this type (typestate: `run` on `SshConnection<Unauthenticated>`, `launch` on `Rocket<Launched>`; `.len()` on a returned `impl AsRef<str>`) |
+| `E0599` | no method on this type (typestate: `run` on `SshConnection<Unauthenticated>`, `launch` on `Rocket<Launched>`; `.len()` on a returned `impl AsRef<str>`; a feature-gated inherent method when the feature is off) |
 | `E0603` | private constructor across a crate boundary (`Slot(0)`); also a `pub(crate)` item imported from outside; also the private `Cause` enum inside `DecodeError` |
 | `E0605` | cast `&T` as `&mut T` |
 | `E0616` | field is private (`iter.inner`, which is what makes a newtype's identity the wrapper's) |
 | `E0618` | call syntax on a non-function: a payload passed to a unit variant (`Target::Nowhere("x")`) |
 | `E0638` | pattern lacks `..` against a `#[non_exhaustive]` struct |
 | `E0639` | struct literal against a `#[non_exhaustive]` struct from outside its crate |
-| `E0658` | unstable feature: `type IntoIter = impl Iterator<…>` (`type_alias_impl_trait`); `#[doc(cfg(..))]` (`doc_cfg`); `std::ops::Try` (`try_trait_v2`); `try { }` (`try_blocks`) |
+| `E0658` | unstable feature: `type IntoIter = impl Iterator<…>` (`type_alias_impl_trait`); `#[doc(cfg(..))]` (`doc_cfg`); `std::ops::Try` (`try_trait_v2`); `try { }` (`try_blocks`); `#[cfg]` on an expression |
 | `E0690` | `repr(transparent)` on a struct with two non-trivial fields |
 | `E0793` | reference to a field of a `repr(packed)` struct |
 

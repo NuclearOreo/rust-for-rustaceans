@@ -82,7 +82,7 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           ├── reexports.rs   # Listing 3-7; dependency major versions are distinct types, newtype/impl Trait, semver trick
 │           ├── auto_traits.rs # Listing 3-8; is_normal::<T>(), Send/Sync/Unpin/UnwindSafe through impl Trait
 │           └── hidden_items.rs  # #[doc(hidden)]: nameable but not contract; its auto-traits still are
-│   └── error_handling/     # Ch. 4 — Error Handling
+│   ├── error_handling/     # Ch. 4 — Error Handling
 │       ├── mod.rs
 │       ├── representing_errors/  # "Representing Errors"
 │       │   ├── mod.rs
@@ -94,6 +94,12 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           ├── question_mark.rs        # ? is unwrap-or-return; one From hop per ?; E0277 both directions
 │           ├── from_and_into.rs        # implement From / use Into in bounds; 1.41 two-way conversion; ? uses From not Into
 │           └── try_blocks.rs           # Listing 4-2 skips cleanup; try { } is E0658; closure and labelled-block stand-ins
+│   └── project_structure/  # Ch. 5 — Project Structure
+│       ├── mod.rs
+│       └── features/     # "Features"
+│           ├── mod.rs
+│           ├── defining_and_including.rs  # Listings 5-1–5-3; optional deps as features; union-of-dependents model
+│           └── using_features.rs           # #[cfg] placements, cfg!, non_exhaustive field, cfg-gated API
 ├── book/
 │   ├── Rust_for_Rustaceans.md    # local copy of the book text (for reference/grepping)
 │   └── Rust_for_Rustaceans.pdf
@@ -126,6 +132,8 @@ cargo test             # run every exercise's unit tests
 cargo test listing_1_3            # run a single test by name (substring match)
 cargo test ownership::            # run everything under one section
 cargo test foundation::           # run everything under one chapter
+cargo test --no-default-features  # Ch. 5 feature matrix: study features off
+cargo test --all-features         # Ch. 5 feature matrix: every study feature on
 cargo run              # no-op: this is a library crate, there is no main()
 cargo clippy --all-targets        # lints (if clippy is installed)
 cargo doc --open       # browse generated docs for the crate
@@ -173,7 +181,7 @@ Conventions used here:
 | 2 | Types | `src/types/` | ✅ *Types in Memory* · *Traits and Trait Bounds* · *Existential Types* |
 | 3 | Designing Interfaces | `src/designing_interfaces/` | ✅ *Unsurprising* · *Flexible* · *Obvious* · *Constrained* |
 | 4 | Error Handling | `src/error_handling/` | ✅ *Representing Errors* · *Propagating Errors* |
-| 5 | Project Structure | `src/project_structure/` | not started |
+| 5 | Project Structure | `src/project_structure/` | ⏳ *Features* |
 | 6 | Testing | `src/testing/` | not started |
 | 7 | Macros | `src/macros/` | not started |
 | 8 | Asynchronous Programming | `src/asynchronous_programming/` | not started |
@@ -183,7 +191,7 @@ Conventions used here:
 | 12 | Rust Without the Standard Library | `src/rust_without_the_standard_library/` | not started |
 | 13 | The Rust Ecosystem | `src/rust_ecosystem/` | not started |
 
-Directories are listed as they will be named when created; `foundation/`, `types/`, `designing_interfaces/`, and `error_handling/` exist so far. Update the status column as you go: ⏳ in progress, ✅ done, ⏭️ skipped.
+Directories are listed as they will be named when created; `foundation/`, `types/`, `designing_interfaces/`, `error_handling/`, and `project_structure/` exist so far. Update the status column as you go: ⏳ in progress, ✅ done, ⏭️ skipped.
 
 ## Notes
 

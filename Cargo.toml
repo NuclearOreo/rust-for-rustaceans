@@ -4,3 +4,13 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+
+[features]
+# Study features for Chapter 5, "Features". They gate real code in
+# `src/project_structure/features/`; they are empty because chapters 1–7 add no
+# dependencies, so optional dependencies are illustrated with TOML listings.
+# `default` mirrors Listing 5-3 (`default = ["derive"]`), and the list on the
+# right of `extra-behavior` mirrors Listing 5-1 (`derive = ["syn"]`).
+default = ["extra-component"]
+extra-component = []
+extra-behavior = ["extra-component"]
