@@ -32,10 +32,10 @@ book and state which listings are demonstrated.
 ```text
 src/foundation/     Ch. 1 Foundations        ✅ complete
 src/types/          Ch. 2 Types              ✅ complete
-src/designing_interfaces/   Ch. 3  ← next
-src/error_handling/         Ch. 4
-src/project_structure/      Ch. 5
-src/testing/                Ch. 6
+src/designing_interfaces/   Ch. 3            ✅ complete
+src/error_handling/         Ch. 4            ✅ complete
+src/project_structure/      Ch. 5            ✅ complete
+src/testing/                Ch. 6  ← next
 src/macros/                 Ch. 7
 src/asynchronous_programming/  Ch. 8
 src/unsafe_code/            Ch. 9  (renamed: `unsafe` is a keyword)
@@ -79,11 +79,11 @@ several distinct topics gets several files — `foundation/borrowing/` has six.
   profiles
 - `project_structure/conditional_compilation/` — options, dependencies,
   custom_options
+- `project_structure/versioning/` — semver, minimum_versions,
+  unreleased_versions
 
-Chapters 1–4 are complete. Chapter 5, *Project Structure*, is in progress:
-*Features*, *Workspaces*, *Project Configuration*, and *Conditional
-Compilation* are done; **next is *Versioning*** under `src/project_structure/`,
-which completes the chapter.
+Chapters 1–5 are complete. **Next is Chapter 6, *Testing*** — *Rust Testing
+Mechanisms* and *Additional Testing Tools* — under `src/testing/`.
 The Workspaces section is model-level (the study crate stays a single package):
 Listing 5-4/5-5 are TOML text, `layout::WorkspaceCrate::rebuilds_for_change`
 models recompilation, and `intra_workspace_dependencies` uses stand-in modules
@@ -107,7 +107,11 @@ so listings 5-1/5-2/5-3/5-6/5-7/5-8 and 5-9 manifests are TOML text, not
 crates. Conditional Compilation's `options` proves the `cfg(test)` rule both
 ways: unit tests see it set in the library build, while a doctest links against
 the normally compiled library and sees it unset. `#[cfg_attr(miri, ignore)]` is
-inert here because Miri is not installed.
+inert here because Miri is not installed. Versioning is model-level: `semver`
+holds the shared `Version`/`Change` model, `minimum_versions` models Cargo
+range requirements and `-Zminimal-versions`, and `unreleased_versions`
+implements the `-alpha.N` workflow; no dependencies or version bumps were added
+to the crate.
 
 The shape is uniform: `src/<chapter>/<section>/<topic>.rs`. `src/types/` is the
 chapter, and each `####` section of the book (`Types in Memory`, `Traits and

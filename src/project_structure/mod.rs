@@ -18,7 +18,7 @@
 //! | *Workspaces* | [`workspaces`] | covered: Listing 5-4/5-5, shared `Cargo.lock`/target, `-p`/`--workspace`, recompilation graph, path-vs-version duplicate types |
 //! | *Project Configuration* | [`project_configuration`] | covered: crate metadata via `CARGO_PKG_*`, `[patch]` major-version resolution, `[profile]` debug assertions/overflow checks, unwinding, profile overrides |
 //! | *Conditional Compilation* | [`conditional_compilation`] | covered: `#[cfg]`/`#[cfg_attr]`/`cfg!`, all option categories, Listing 5-9 conditional dependencies, and custom `--cfg=ci` via `RUSTFLAGS` |
-//! | *Versioning* | — | not started |
+//! | *Versioning* | [`versioning`] | covered: RFC 1105 bump rules, MSRV and minimal dependency ranges, changelog format, unreleased `-alpha.N` workflow |
 //!
 //! # Manifest state across Chapter 5
 //!
@@ -54,8 +54,14 @@
 //! `[lints.rust]` and demonstrates it under both ordinary builds and
 //! `RUSTFLAGS='--cfg=ci'`; the other platform/tool options are checked against
 //! the compiler's actual target in [`conditional_compilation`].
+//!
+//! Versioning stays in Rust models too: `semver` supplies the shared version
+//! type, `minimum_versions` models Cargo's range requirements and the
+//! `-Zminimal-versions` strategy, and `unreleased_versions` implements the
+//! book's `-alpha.N` between-releases workflow in [`versioning`].
 
 pub mod conditional_compilation;
 pub mod features;
 pub mod project_configuration;
+pub mod versioning;
 pub mod workspaces;

@@ -109,11 +109,16 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │       │   ├── crate_metadata.rs  # description/readme/publish/keywords/categories/exclude; CARGO_PKG_* metadata demo
 │       │   ├── patches.rs  # Listings 5-6/5-7; patch major-version matching model; patches stay local to manifest
 │       │   └── profiles.rs  # Listing 5-8; opt-level/codegen-units/lto/debug/panic; dev vs release profile demos
-│       └── conditional_compilation/  # "Conditional Compilation"
+│       ├── conditional_compilation/  # "Conditional Compilation"
+│       │   ├── mod.rs
+│       │   ├── options.rs  # feature/os/context/tool/arch/compiler cfgs; combinators; cfg_attr; cfg(test) both sides
+│       │   ├── dependencies.rs  # Listing 5-9; which cfg categories work in [target.'cfg(..)'.dependencies]
+│       │   └── custom_options.rs  # --cfg=ci via RUSTFLAGS; check-cfg declaration; local vs ci branch
+│       └── versioning/   # "Versioning"
 │           ├── mod.rs
-│           ├── options.rs  # feature/os/context/tool/arch/compiler cfgs; combinators; cfg_attr; cfg(test) both sides
-│           ├── dependencies.rs  # Listing 5-9; which cfg categories work in [target.'cfg(..)'.dependencies]
-│           └── custom_options.rs  # --cfg=ci via RUSTFLAGS; check-cfg declaration; local vs ci branch
+│           ├── semver.rs  # major/minor/patch bump rules; Version ordering with -alpha.N
+│           ├── minimum_versions.rs  # MSRV range `2, <2.7`; hugs 1.7.3 vs <1.6 conflict; -Zminimal-versions model
+│           └── unreleased_versions.rs  # after-release alpha workflow 2.0.3 -> 2.0.4-alpha.1 -> 2.1.0-alpha.1
 ├── book/
 │   ├── Rust_for_Rustaceans.md    # local copy of the book text (for reference/grepping)
 │   └── Rust_for_Rustaceans.pdf
@@ -197,7 +202,7 @@ Conventions used here:
 | 2 | Types | `src/types/` | ✅ *Types in Memory* · *Traits and Trait Bounds* · *Existential Types* |
 | 3 | Designing Interfaces | `src/designing_interfaces/` | ✅ *Unsurprising* · *Flexible* · *Obvious* · *Constrained* |
 | 4 | Error Handling | `src/error_handling/` | ✅ *Representing Errors* · *Propagating Errors* |
-| 5 | Project Structure | `src/project_structure/` | ⏳ *Features* · *Workspaces* · *Project Configuration* · *Conditional Compilation* |
+| 5 | Project Structure | `src/project_structure/` | ✅ *Features* · *Workspaces* · *Project Configuration* · *Conditional Compilation* · *Versioning* |
 | 6 | Testing | `src/testing/` | not started |
 | 7 | Macros | `src/macros/` | not started |
 | 8 | Asynchronous Programming | `src/asynchronous_programming/` | not started |
