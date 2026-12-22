@@ -17,7 +17,7 @@
 //! | *Features* | [`features`] | covered: feature lists, default features, optional dependencies, `#[cfg]` and `cfg!` |
 //! | *Workspaces* | [`workspaces`] | covered: Listing 5-4/5-5, shared `Cargo.lock`/target, `-p`/`--workspace`, recompilation graph, path-vs-version duplicate types |
 //! | *Project Configuration* | [`project_configuration`] | covered: crate metadata via `CARGO_PKG_*`, `[patch]` major-version resolution, `[profile]` debug assertions/overflow checks, unwinding, profile overrides |
-//! | *Conditional Compilation* | — | not started |
+//! | *Conditional Compilation* | [`conditional_compilation`] | covered: `#[cfg]`/`#[cfg_attr]`/`cfg!`, all option categories, Listing 5-9 conditional dependencies, and custom `--cfg=ci` via `RUSTFLAGS` |
 //! | *Versioning* | — | not started |
 //!
 //! # Manifest state across Chapter 5
@@ -49,7 +49,13 @@
 //! `Cargo.toml` (assertable through `CARGO_PKG_*`); the `[patch]` and `[profile]`
 //! listings stay TOML plus models/profile observations in
 //! [`project_configuration`].
+//!
+//! Conditional Compilation declares the custom `cfg(ci)` option in
+//! `[lints.rust]` and demonstrates it under both ordinary builds and
+//! `RUSTFLAGS='--cfg=ci'`; the other platform/tool options are checked against
+//! the compiler's actual target in [`conditional_compilation`].
 
+pub mod conditional_compilation;
 pub mod features;
 pub mod project_configuration;
 pub mod workspaces;

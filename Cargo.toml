@@ -20,3 +20,9 @@ exclude = ["book/"]
 default = ["extra-component"]
 extra-component = []
 extra-behavior = ["extra-component"]
+
+[lints.rust]
+# `--cfg=ci` is the book's custom conditional-compilation option from
+# "Conditional Compilation". Declaring it here keeps rustc's check-cfg lint
+# quiet without enabling the cfg in ordinary builds.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(ci)'] }

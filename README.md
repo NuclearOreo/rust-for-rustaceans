@@ -10,7 +10,7 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 
 ```text
 .
-├── Cargo.toml              # library crate, edition 2024, no dependencies
+├── Cargo.toml              # library crate, edition 2024, no dependencies; Ch. 5 features/lints/metadata
 ├── src/
 │   ├── lib.rs              # module tree root
 │   ├── foundation/         # Ch. 1 — Foundations
@@ -104,11 +104,16 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │       │   ├── mod.rs
 │       │   ├── layout.rs  # Listings 5-4/5-5; shared Cargo.lock/target; -p/--workspace; recompilation graph model
 │       │   └── intra_workspace_dependencies.rs  # path vs version; same-name foo::Type is E0308; CI both configs
-│       └── project_configuration/  # "Project Configuration"
+│       ├── project_configuration/  # "Project Configuration"
+│       │   ├── mod.rs
+│       │   ├── crate_metadata.rs  # description/readme/publish/keywords/categories/exclude; CARGO_PKG_* metadata demo
+│       │   ├── patches.rs  # Listings 5-6/5-7; patch major-version matching model; patches stay local to manifest
+│       │   └── profiles.rs  # Listing 5-8; opt-level/codegen-units/lto/debug/panic; dev vs release profile demos
+│       └── conditional_compilation/  # "Conditional Compilation"
 │           ├── mod.rs
-│           ├── crate_metadata.rs  # description/readme/publish/keywords/categories/exclude; CARGO_PKG_* metadata demo
-│           ├── patches.rs  # Listings 5-6/5-7; patch major-version matching model; patches stay local to manifest
-│           └── profiles.rs  # Listing 5-8; opt-level/codegen-units/lto/debug/panic; dev vs release profile demos
+│           ├── options.rs  # feature/os/context/tool/arch/compiler cfgs; combinators; cfg_attr; cfg(test) both sides
+│           ├── dependencies.rs  # Listing 5-9; which cfg categories work in [target.'cfg(..)'.dependencies]
+│           └── custom_options.rs  # --cfg=ci via RUSTFLAGS; check-cfg declaration; local vs ci branch
 ├── book/
 │   ├── Rust_for_Rustaceans.md    # local copy of the book text (for reference/grepping)
 │   └── Rust_for_Rustaceans.pdf
@@ -144,6 +149,7 @@ cargo test foundation::           # run everything under one chapter
 cargo test --no-default-features  # Ch. 5 feature matrix: study features off
 cargo test --all-features         # Ch. 5 feature matrix: every study feature on
 cargo test --release              # Ch. 5 profiles: debug assertions and overflow checks off
+RUSTFLAGS='--cfg=ci' cargo test    # Ch. 5 custom cfg: ci branch instead of local
 cargo run              # no-op: this is a library crate, there is no main()
 cargo clippy --all-targets        # lints (if clippy is installed)
 cargo doc --open       # browse generated docs for the crate
@@ -191,7 +197,7 @@ Conventions used here:
 | 2 | Types | `src/types/` | ✅ *Types in Memory* · *Traits and Trait Bounds* · *Existential Types* |
 | 3 | Designing Interfaces | `src/designing_interfaces/` | ✅ *Unsurprising* · *Flexible* · *Obvious* · *Constrained* |
 | 4 | Error Handling | `src/error_handling/` | ✅ *Representing Errors* · *Propagating Errors* |
-| 5 | Project Structure | `src/project_structure/` | ⏳ *Features* · *Workspaces* · *Project Configuration* |
+| 5 | Project Structure | `src/project_structure/` | ⏳ *Features* · *Workspaces* · *Project Configuration* · *Conditional Compilation* |
 | 6 | Testing | `src/testing/` | not started |
 | 7 | Macros | `src/macros/` | not started |
 | 8 | Asynchronous Programming | `src/asynchronous_programming/` | not started |

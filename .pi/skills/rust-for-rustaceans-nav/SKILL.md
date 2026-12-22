@@ -77,10 +77,13 @@ several distinct topics gets several files — `foundation/borrowing/` has six.
 - `project_structure/workspaces/` — layout, intra_workspace_dependencies
 - `project_structure/project_configuration/` — crate_metadata, patches,
   profiles
+- `project_structure/conditional_compilation/` — options, dependencies,
+  custom_options
 
 Chapters 1–4 are complete. Chapter 5, *Project Structure*, is in progress:
-*Features*, *Workspaces*, and *Project Configuration* are done; **next is
-*Conditional Compilation***, then versioning, under `src/project_structure/`.
+*Features*, *Workspaces*, *Project Configuration*, and *Conditional
+Compilation* are done; **next is *Versioning*** under `src/project_structure/`,
+which completes the chapter.
 The Workspaces section is model-level (the study crate stays a single package):
 Listing 5-4/5-5 are TOML text, `layout::WorkspaceCrate::rebuilds_for_change`
 models recompilation, and `intra_workspace_dependencies` uses stand-in modules
@@ -92,13 +95,19 @@ Chapter 5's `Cargo.toml` carries real, empty features for the Features demos:
 `extra-behavior = ["extra-component"]`. It also carries real `[package]`
 metadata for Project Configuration (`description`, `readme`, `publish = false`,
 `keywords`, `categories`, `exclude = ["book/"]`), asserted through
-`CARGO_PKG_*` env vars. Verify the feature matrix as well as the default build:
-`cargo test --no-default-features` and `cargo test --all-features`. Verify the
-profile demos under both profiles: `cargo test --release` (debug assertions and
-overflow checks are off there; the tests branch on `cfg!(debug_assertions)`).
-Do not add optional dependencies for this chapter — chapters 1–7 remain
-dependency-free, so listings 5-1/5-2/5-3/5-6/5-7/5-8 manifests are TOML text,
-not crates.
+`CARGO_PKG_*` env vars, plus a `[lints.rust] unexpected_cfgs` check-cfg entry
+declaring the custom `cfg(ci)` used by Conditional Compilation. Verify the
+feature matrix as well as the default build: `cargo test --no-default-features`
+and `cargo test --all-features`. Verify the profile demos under both profiles:
+`cargo test --release` (debug assertions and overflow checks are off there; the
+tests branch on `cfg!(debug_assertions)`). Verify the custom cfg both ways:
+`RUSTFLAGS='--cfg=ci' cargo test` (and clippy under the same flags). Do not add
+optional dependencies for this chapter — chapters 1–7 remain dependency-free,
+so listings 5-1/5-2/5-3/5-6/5-7/5-8 and 5-9 manifests are TOML text, not
+crates. Conditional Compilation's `options` proves the `cfg(test)` rule both
+ways: unit tests see it set in the library build, while a doctest links against
+the normally compiled library and sees it unset. `#[cfg_attr(miri, ignore)]` is
+inert here because Miri is not installed.
 
 The shape is uniform: `src/<chapter>/<section>/<topic>.rs`. `src/types/` is the
 chapter, and each `####` section of the book (`Types in Memory`, `Traits and
@@ -159,6 +168,7 @@ cargo test                  # three "test result: ok" lines: unit tests, then th
 cargo test --no-default-features  # Ch. 5 feature matrix: study features off
 cargo test --all-features         # Ch. 5 feature matrix: every feature on
 cargo test --release              # Ch. 5 profiles: debug_assertions/overflow-checks off
+RUSTFLAGS='--cfg=ci' cargo test   # Ch. 5 custom cfg: ci branch instead of local
 cargo clippy --all-targets  # must print zero warnings
 cargo doc --no-deps         # must print zero warnings (broken intra-doc links)
 ```
