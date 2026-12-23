@@ -35,7 +35,7 @@ src/types/          Ch. 2 Types              ✅ complete
 src/designing_interfaces/   Ch. 3            ✅ complete
 src/error_handling/         Ch. 4            ✅ complete
 src/project_structure/      Ch. 5            ✅ complete
-src/testing/                Ch. 6  ← next
+src/testing/                Ch. 6  ← in progress (Rust Testing Mechanisms done)
 src/macros/                 Ch. 7
 src/asynchronous_programming/  Ch. 8
 src/unsafe_code/            Ch. 9  (renamed: `unsafe` is a keyword)
@@ -81,9 +81,21 @@ several distinct topics gets several files — `foundation/borrowing/` has six.
   custom_options
 - `project_structure/versioning/` — semver, minimum_versions,
   unreleased_versions
+- `testing/rust_testing_mechanisms/` — test_harness, cfg_test, doctests
 
-Chapters 1–5 are complete. **Next is Chapter 6, *Testing*** — *Rust Testing
-Mechanisms* and *Additional Testing Tools* — under `src/testing/`.
+Chapters 1–5 are complete. Chapter 6, *Testing*, is in progress:
+*Rust Testing Mechanisms* is covered under `src/testing/rust_testing_mechanisms/`
+(plus the real `tests/integration_harness.rs` and `tests/harnessless.rs`, the
+latter selected by `[[test]] harness = false` in `Cargo.toml`). **Next is
+*Additional Testing Tools*** under `src/testing/additional_testing_tools/`.
+Integration tests add extra "test result: ok" lines to `cargo test` output (unit
+suite, harnessless binary with no harness, integration test crate, doctests).
+The integration crate and doctests see the library compiled *without*
+`cfg(test)` — `test_harness::library_compiled_with_cfg_test()` returns `true`
+for the unit-test build and `false` from `tests/integration_harness.rs` and from
+a doctest. Doctests that call a module function must `use` it explicitly (no
+auto-import); a `compile_fail,E0616` doctest on `raw::RawTable` proves the
+private `buckets` field is inaccessible from outside the module.
 The Workspaces section is model-level (the study crate stays a single package):
 Listing 5-4/5-5 are TOML text, `layout::WorkspaceCrate::rebuilds_for_change`
 models recompilation, and `intra_workspace_dependencies` uses stand-in modules

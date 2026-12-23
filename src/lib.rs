@@ -7,4 +7,5 @@ pub mod designing_interfaces;
 pub mod error_handling;
 pub mod foundation;
 pub mod project_structure;
+pub mod testing;
 pub mod types;

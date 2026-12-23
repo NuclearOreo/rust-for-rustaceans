@@ -21,6 +21,13 @@ default = ["extra-component"]
 extra-component = []
 extra-behavior = ["extra-component"]
 
+[[test]]
+# Listing 6-1: opt out of the default test harness; `tests/harnessless.rs`
+# supplies its own `main` as the test runner.
+name = "harnessless"
+path = "tests/harnessless.rs"
+harness = false
+
 [lints.rust]
 # `--cfg=ci` is the book's custom conditional-compilation option from
 # "Conditional Compilation". Declaring it here keeps rustc's check-cfg lint

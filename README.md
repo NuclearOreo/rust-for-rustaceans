@@ -10,7 +10,7 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 
 ```text
 .
-├── Cargo.toml              # library crate, edition 2024, no dependencies; Ch. 5 features/lints/metadata
+├── Cargo.toml              # library crate, edition 2024, no dependencies; Ch. 5 features/lints/metadata, Ch. 6 harness = false test
 ├── src/
 │   ├── lib.rs              # module tree root
 │   ├── foundation/         # Ch. 1 — Foundations
@@ -94,7 +94,7 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           ├── question_mark.rs        # ? is unwrap-or-return; one From hop per ?; E0277 both directions
 │           ├── from_and_into.rs        # implement From / use Into in bounds; 1.41 two-way conversion; ? uses From not Into
 │           └── try_blocks.rs           # Listing 4-2 skips cleanup; try { } is E0658; closure and labelled-block stand-ins
-│   └── project_structure/  # Ch. 5 — Project Structure
+│   ├── project_structure/  # Ch. 5 — Project Structure
 │       ├── mod.rs
 │       ├── features/     # "Features"
 │       │   ├── mod.rs
@@ -119,6 +119,16 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           ├── semver.rs  # major/minor/patch bump rules; Version ordering with -alpha.N
 │           ├── minimum_versions.rs  # MSRV range `2, <2.7`; hugs 1.7.3 vs <1.6 conflict; -Zminimal-versions model
 │           └── unreleased_versions.rs  # after-release alpha workflow 2.0.3 -> 2.0.4-alpha.1 -> 2.1.0-alpha.1
+│   └── testing/          # Ch. 6 — Testing
+│       ├── mod.rs
+│       └── rust_testing_mechanisms/  # "Rust Testing Mechanisms"
+│           ├── mod.rs
+│           ├── test_harness.rs  # #[test] descriptors, should_panic/ignore, harness flags; Listing 6-1 in Cargo.toml + tests/
+│           ├── cfg_test.rs      # mocking via generics, Listings 6-2/6-3 test-only accessor, Listing 6-4 bookkeeping
+│           └── doctests.rs      # Listing 6-5 hidden # lines, auto main, ?, attributes, Listing 6-6 compile_fail
+├── tests/
+│   ├── integration_harness.rs  # integration test: separate crate, sees the library compiled without cfg(test)
+│   └── harnessless.rs          # Listing 6-1: [[test]] harness = false, own fn main
 ├── book/
 │   ├── Rust_for_Rustaceans.md    # local copy of the book text (for reference/grepping)
 │   └── Rust_for_Rustaceans.pdf
@@ -155,6 +165,7 @@ cargo test --no-default-features  # Ch. 5 feature matrix: study features off
 cargo test --all-features         # Ch. 5 feature matrix: every study feature on
 cargo test --release              # Ch. 5 profiles: debug assertions and overflow checks off
 RUSTFLAGS='--cfg=ci' cargo test    # Ch. 5 custom cfg: ci branch instead of local
+cargo test --test harnessless     # Ch. 6 Listing 6-1: the harness = false test runner
 cargo run              # no-op: this is a library crate, there is no main()
 cargo clippy --all-targets        # lints (if clippy is installed)
 cargo doc --open       # browse generated docs for the crate
@@ -203,7 +214,7 @@ Conventions used here:
 | 3 | Designing Interfaces | `src/designing_interfaces/` | ✅ *Unsurprising* · *Flexible* · *Obvious* · *Constrained* |
 | 4 | Error Handling | `src/error_handling/` | ✅ *Representing Errors* · *Propagating Errors* |
 | 5 | Project Structure | `src/project_structure/` | ✅ *Features* · *Workspaces* · *Project Configuration* · *Conditional Compilation* · *Versioning* |
-| 6 | Testing | `src/testing/` | not started |
+| 6 | Testing | `src/testing/` | ⏳ *Rust Testing Mechanisms* · *Additional Testing Tools* pending |
 | 7 | Macros | `src/macros/` | not started |
 | 8 | Asynchronous Programming | `src/asynchronous_programming/` | not started |
 | 9 | Unsafe Code | `src/unsafe_code/` | not started |
@@ -212,7 +223,7 @@ Conventions used here:
 | 12 | Rust Without the Standard Library | `src/rust_without_the_standard_library/` | not started |
 | 13 | The Rust Ecosystem | `src/rust_ecosystem/` | not started |
 
-Directories are listed as they will be named when created; `foundation/`, `types/`, `designing_interfaces/`, `error_handling/`, and `project_structure/` exist so far. Update the status column as you go: ⏳ in progress, ✅ done, ⏭️ skipped.
+Directories are listed as they will be named when created; `foundation/`, `types/`, `designing_interfaces/`, `error_handling/`, `project_structure/`, and `testing/` exist so far. Update the status column as you go: ⏳ in progress, ✅ done, ⏭️ skipped.
 
 ## Notes
 
