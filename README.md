@@ -121,11 +121,17 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           └── unreleased_versions.rs  # after-release alpha workflow 2.0.3 -> 2.0.4-alpha.1 -> 2.1.0-alpha.1
 │   └── testing/          # Ch. 6 — Testing
 │       ├── mod.rs
-│       └── rust_testing_mechanisms/  # "Rust Testing Mechanisms"
+│       ├── rust_testing_mechanisms/  # "Rust Testing Mechanisms"
+│       │   ├── mod.rs
+│       │   ├── test_harness.rs  # #[test] descriptors, should_panic/ignore, harness flags; Listing 6-1 in Cargo.toml + tests/
+│       │   ├── cfg_test.rs      # mocking via generics, Listings 6-2/6-3 test-only accessor, Listing 6-4 bookkeeping
+│       │   └── doctests.rs      # Listing 6-5 hidden # lines, auto main, ?, attributes, Listing 6-6 compile_fail
+│       └── additional_testing_tools/  # "Additional Testing Tools"
 │           ├── mod.rs
-│           ├── test_harness.rs  # #[test] descriptors, should_panic/ignore, harness flags; Listing 6-1 in Cargo.toml + tests/
-│           ├── cfg_test.rs      # mocking via generics, Listings 6-2/6-3 test-only accessor, Listing 6-4 bookkeeping
-│           └── doctests.rs      # Listing 6-5 hidden # lines, auto main, ?, attributes, Listing 6-6 compile_fail
+│           ├── linting.rs       # clippy correctness lints, allow(...), recommended compiler lints
+│           ├── test_generation.rs  # Arbitrary model, Listing 6-7 fuzz target, oracle property test, operation shrinking
+│           ├── test_augmentation.rs  # Listing 6-8 no_run, Miri's detects, Loom-style schedule enumeration
+│           └── performance_testing.rs  # Listings 6-9 to 6-11: black_box, percentiles, measured region excludes I/O
 ├── tests/
 │   ├── integration_harness.rs  # integration test: separate crate, sees the library compiled without cfg(test)
 │   └── harnessless.rs          # Listing 6-1: [[test]] harness = false, own fn main
@@ -214,7 +220,7 @@ Conventions used here:
 | 3 | Designing Interfaces | `src/designing_interfaces/` | ✅ *Unsurprising* · *Flexible* · *Obvious* · *Constrained* |
 | 4 | Error Handling | `src/error_handling/` | ✅ *Representing Errors* · *Propagating Errors* |
 | 5 | Project Structure | `src/project_structure/` | ✅ *Features* · *Workspaces* · *Project Configuration* · *Conditional Compilation* · *Versioning* |
-| 6 | Testing | `src/testing/` | ⏳ *Rust Testing Mechanisms* · *Additional Testing Tools* pending |
+| 6 | Testing | `src/testing/` | ✅ *Rust Testing Mechanisms* · *Additional Testing Tools* |
 | 7 | Macros | `src/macros/` | not started |
 | 8 | Asynchronous Programming | `src/asynchronous_programming/` | not started |
 | 9 | Unsafe Code | `src/unsafe_code/` | not started |

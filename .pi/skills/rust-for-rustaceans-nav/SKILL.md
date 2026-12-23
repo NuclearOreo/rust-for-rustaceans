@@ -35,7 +35,7 @@ src/types/          Ch. 2 Types              ✅ complete
 src/designing_interfaces/   Ch. 3            ✅ complete
 src/error_handling/         Ch. 4            ✅ complete
 src/project_structure/      Ch. 5            ✅ complete
-src/testing/                Ch. 6  ← in progress (Rust Testing Mechanisms done)
+src/testing/                Ch. 6  ✅ complete
 src/macros/                 Ch. 7
 src/asynchronous_programming/  Ch. 8
 src/unsafe_code/            Ch. 9  (renamed: `unsafe` is a keyword)
@@ -82,20 +82,32 @@ several distinct topics gets several files — `foundation/borrowing/` has six.
 - `project_structure/versioning/` — semver, minimum_versions,
   unreleased_versions
 - `testing/rust_testing_mechanisms/` — test_harness, cfg_test, doctests
+- `testing/additional_testing_tools/` — linting, test_generation,
+  test_augmentation, performance_testing
 
-Chapters 1–5 are complete. Chapter 6, *Testing*, is in progress:
-*Rust Testing Mechanisms* is covered under `src/testing/rust_testing_mechanisms/`
-(plus the real `tests/integration_harness.rs` and `tests/harnessless.rs`, the
-latter selected by `[[test]] harness = false` in `Cargo.toml`). **Next is
-*Additional Testing Tools*** under `src/testing/additional_testing_tools/`.
-Integration tests add extra "test result: ok" lines to `cargo test` output (unit
-suite, harnessless binary with no harness, integration test crate, doctests).
-The integration crate and doctests see the library compiled *without*
-`cfg(test)` — `test_harness::library_compiled_with_cfg_test()` returns `true`
-for the unit-test build and `false` from `tests/integration_harness.rs` and from
-a doctest. Doctests that call a module function must `use` it explicitly (no
-auto-import); a `compile_fail,E0616` doctest on `raw::RawTable` proves the
-private `buckets` field is inaccessible from outside the module.
+Chapters 1–6 are complete. **Next is Chapter 7, *Macros*** under
+`src/macros/` (Declarative Macros and Procedural Macros), still dependency-free.
+
+Chapter 6 notes: the real `tests/integration_harness.rs` and
+`tests/harnessless.rs` (selected by `[[test]] harness = false` in `Cargo.toml`)
+add integration harness lines to `cargo test` output (unit suite, harnessless
+binary with no harness, integration test crate, doctests). The integration crate
+and doctests see the library compiled *without* `cfg(test)` —
+`test_harness::library_compiled_with_cfg_test()` returns `true` for the unit-test
+build and `false` from `tests/integration_harness.rs` and from a doctest.
+Doctests that call a module function must `use` it explicitly (no auto-import);
+a `compile_fail,E0616` doctest on `raw::RawTable` proves the private `buckets`
+field is inaccessible from outside the module. Additional Testing Tools stays
+dependency-free: `cargo-fuzz`/`proptest`/`miri`/`loom`/`criterion`/`hdrhistogram`
+are modeled with std (LCG property corpus, sequence shrinker, schedule
+enumerator, percentile function); Listing 6-7 and Listing 6-8 are `text` and
+`no_run` doctests respectively. `almost_swapped` needed `#[allow(clippy::almost_swapped)]`
+(and `unused_assignments`), `mem::forget(&value)` needed
+`#[allow(forgetting_references, clippy::mem_forget)]`, and the compiler now warns
+about `forgetting_references`; `missing_docs` needs docs on both module and
+fields, and a module cannot mix outer `///` and inner `//!` docs
+(`clippy::mixed_attributes_style`).
+
 The Workspaces section is model-level (the study crate stays a single package):
 Listing 5-4/5-5 are TOML text, `layout::WorkspaceCrate::rebuilds_for_change`
 models recompilation, and `intra_workspace_dependencies` uses stand-in modules

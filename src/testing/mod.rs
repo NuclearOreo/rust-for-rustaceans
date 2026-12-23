@@ -19,6 +19,7 @@
 //! | Section | Directory | Status |
 //! | --- | --- | --- |
 //! | *Rust Testing Mechanisms* | [`rust_testing_mechanisms`] | covered: the test harness, `#[cfg(test)]`, and doctests |
-//! | *Additional Testing Tools* | not created yet | linting, test generation, augmentation, performance testing |
+//! | *Additional Testing Tools* | [`additional_testing_tools`] | covered: linting, test generation, test augmentation, and performance testing |
 
+pub mod additional_testing_tools;
 pub mod rust_testing_mechanisms;
