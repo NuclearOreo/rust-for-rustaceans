@@ -119,7 +119,7 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           ├── semver.rs  # major/minor/patch bump rules; Version ordering with -alpha.N
 │           ├── minimum_versions.rs  # MSRV range `2, <2.7`; hugs 1.7.3 vs <1.6 conflict; -Zminimal-versions model
 │           └── unreleased_versions.rs  # after-release alpha workflow 2.0.3 -> 2.0.4-alpha.1 -> 2.1.0-alpha.1
-│   └── testing/          # Ch. 6 — Testing
+│   ├── testing/          # Ch. 6 — Testing
 │       ├── mod.rs
 │       ├── rust_testing_mechanisms/  # "Rust Testing Mechanisms"
 │       │   ├── mod.rs
@@ -132,6 +132,14 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           ├── test_generation.rs  # Arbitrary model, Listing 6-7 fuzz target, oracle property test, operation shrinking
 │           ├── test_augmentation.rs  # Listing 6-8 no_run, Miri's detects, Loom-style schedule enumeration
 │           └── performance_testing.rs  # Listings 6-9 to 6-11: black_box, percentiles, measured region excludes I/O
+│   └── macros/           # Ch. 7 — Macros
+│       ├── mod.rs
+│       └── declarative_macros/  # "Declarative Macros"
+│           ├── mod.rs
+│           ├── when_to_use_them.rs  # Listings 7-1 to 7-3; test_battery!, clone_from_copy!, generics vs macros
+│           ├── how_they_work.rs      # token trees, deferred parsing, valid output positions
+│           ├── matchers_and_transcribers.rs  # Listing 7-4; fragment types, $() repetition
+│           └── hygiene.rs  # Listings 7-5/7-6; shared namespaces, qualified paths/$crate, textual scoping, #[macro_export]
 ├── tests/
 │   ├── integration_harness.rs  # integration test: separate crate, sees the library compiled without cfg(test)
 │   └── harnessless.rs          # Listing 6-1: [[test]] harness = false, own fn main
@@ -221,7 +229,7 @@ Conventions used here:
 | 4 | Error Handling | `src/error_handling/` | ✅ *Representing Errors* · *Propagating Errors* |
 | 5 | Project Structure | `src/project_structure/` | ✅ *Features* · *Workspaces* · *Project Configuration* · *Conditional Compilation* · *Versioning* |
 | 6 | Testing | `src/testing/` | ✅ *Rust Testing Mechanisms* · *Additional Testing Tools* |
-| 7 | Macros | `src/macros/` | not started |
+| 7 | Macros | `src/macros/` | ⏳ *Declarative Macros* · *Procedural Macros* not started |
 | 8 | Asynchronous Programming | `src/asynchronous_programming/` | not started |
 | 9 | Unsafe Code | `src/unsafe_code/` | not started |
 | 10 | Concurrency (and Parallelism) | `src/concurrency/` | not started |
@@ -229,7 +237,7 @@ Conventions used here:
 | 12 | Rust Without the Standard Library | `src/rust_without_the_standard_library/` | not started |
 | 13 | The Rust Ecosystem | `src/rust_ecosystem/` | not started |
 
-Directories are listed as they will be named when created; `foundation/`, `types/`, `designing_interfaces/`, `error_handling/`, `project_structure/`, and `testing/` exist so far. Update the status column as you go: ⏳ in progress, ✅ done, ⏭️ skipped.
+Directories are listed as they will be named when created; `foundation/`, `types/`, `designing_interfaces/`, `error_handling/`, `project_structure/`, `testing/`, and `macros/` exist so far. Update the status column as you go: ⏳ in progress, ✅ done, ⏭️ skipped.
 
 ## Notes
 
