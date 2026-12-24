@@ -23,6 +23,7 @@
 //! | Section | Directory | Status |
 //! | --- | --- | --- |
 //! | *Declarative Macros* | [`declarative_macros`] | covered: when to use them, how they work, matchers and transcribers, hygiene and scoping |
-//! | *Procedural Macros* | — | not started |
+//! | *Procedural Macros* | [`procedural_macros`] | covered: types, compile-time cost, when to use each flavor, and the `TokenStream`/span/hygiene model |
 
 pub mod declarative_macros;
+pub mod procedural_macros;

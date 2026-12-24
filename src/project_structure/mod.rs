@@ -50,8 +50,8 @@
 //! listings stay TOML plus models/profile observations in
 //! [`project_configuration`].
 //!
-//! Conditional Compilation declares the custom `cfg(ci)` option in
-//! `[lints.rust]` and demonstrates it under both ordinary builds and
+//! Conditional Compilation declares the custom `cfg(ci)` option from
+//! `build.rs` (`cargo::rustc-check-cfg=cfg(ci)`) and demonstrates it under both ordinary builds and
 //! `RUSTFLAGS='--cfg=ci'`; the other platform/tool options are checked against
 //! the compiler's actual target in [`conditional_compilation`].
 //!

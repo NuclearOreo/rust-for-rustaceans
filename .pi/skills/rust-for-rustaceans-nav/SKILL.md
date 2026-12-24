@@ -119,8 +119,9 @@ Chapter 5's `Cargo.toml` carries real, empty features for the Features demos:
 `extra-behavior = ["extra-component"]`. It also carries real `[package]`
 metadata for Project Configuration (`description`, `readme`, `publish = false`,
 `keywords`, `categories`, `exclude = ["book/"]`), asserted through
-`CARGO_PKG_*` env vars, plus a `[lints.rust] unexpected_cfgs` check-cfg entry
-declaring the custom `cfg(ci)` used by Conditional Compilation. Verify the
+`CARGO_PKG_*` env vars, plus a `build.rs` directive
+(`cargo::rustc-check-cfg=cfg(ci)`) declaring the custom `cfg(ci)` used by
+Conditional Compilation. Verify the
 feature matrix as well as the default build: `cargo test --no-default-features`
 and `cargo test --all-features`. Verify the profile demos under both profiles:
 `cargo test --release` (debug assertions and overflow checks are off there; the

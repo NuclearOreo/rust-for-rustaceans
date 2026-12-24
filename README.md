@@ -10,7 +10,8 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 
 ```text
 .
-├── Cargo.toml              # library crate, edition 2024, no dependencies; Ch. 5 features/lints/metadata, Ch. 6 harness = false test
+├── Cargo.toml              # library crate, edition 2024, no dependencies; Ch. 5 features/metadata, Ch. 6 harness = false test
+├── build.rs                # Ch. 5: declares cargo::rustc-check-cfg=cfg(ci)
 ├── src/
 │   ├── lib.rs              # module tree root
 │   ├── foundation/         # Ch. 1 — Foundations
@@ -113,7 +114,7 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │       │   ├── mod.rs
 │       │   ├── options.rs  # feature/os/context/tool/arch/compiler cfgs; combinators; cfg_attr; cfg(test) both sides
 │       │   ├── dependencies.rs  # Listing 5-9; which cfg categories work in [target.'cfg(..)'.dependencies]
-│       │   └── custom_options.rs  # --cfg=ci via RUSTFLAGS; check-cfg declaration; local vs ci branch
+│       │   └── custom_options.rs  # --cfg=ci via RUSTFLAGS; check-cfg in build.rs; local vs ci branch
 │       └── versioning/   # "Versioning"
 │           ├── mod.rs
 │           ├── semver.rs  # major/minor/patch bump rules; Version ordering with -alpha.N
@@ -134,12 +135,19 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           └── performance_testing.rs  # Listings 6-9 to 6-11: black_box, percentiles, measured region excludes I/O
 │   └── macros/           # Ch. 7 — Macros
 │       ├── mod.rs
-│       └── declarative_macros/  # "Declarative Macros"
+│       ├── declarative_macros/  # "Declarative Macros"
+│       │   ├── mod.rs
+│       │   ├── when_to_use_them.rs  # Listings 7-1 to 7-3; test_battery!, clone_from_copy!, generics vs macros
+│       │   ├── how_they_work.rs      # token trees, deferred parsing, valid output positions
+│       │   ├── matchers_and_transcribers.rs  # Listing 7-4; fragment types, $() repetition
+│       │   └── hygiene.rs  # Listings 7-5/7-6; shared namespaces, qualified paths/$crate, textual scoping, #[macro_export]
+│       └── procedural_macros/  # "Procedural Macros"
 │           ├── mod.rs
-│           ├── when_to_use_them.rs  # Listings 7-1 to 7-3; test_battery!, clone_from_copy!, generics vs macros
-│           ├── how_they_work.rs      # token trees, deferred parsing, valid output positions
-│           ├── matchers_and_transcribers.rs  # Listing 7-4; fragment types, $() repetition
-│           └── hygiene.rs  # Listings 7-5/7-6; shared namespaces, qualified paths/$crate, textual scoping, #[macro_export]
+│           ├── token_model.rs  # dependency-free model of TokenStream/TokenTree/Span
+│           ├── types_of_procedural_macros.rs  # function-like, attribute, derive flavors
+│           ├── the_cost_of_procedural_macros.rs  # compile-time cost model
+│           ├── so_you_think_you_want_a_macro.rs  # when to use each flavor; four attribute use cases
+│           └── how_do_they_work.rs  # Listing 7-7, TokenStream/Display/extend, spans, compile_error!, hygiene
 ├── tests/
 │   ├── integration_harness.rs  # integration test: separate crate, sees the library compiled without cfg(test)
 │   └── harnessless.rs          # Listing 6-1: [[test]] harness = false, own fn main
@@ -229,7 +237,7 @@ Conventions used here:
 | 4 | Error Handling | `src/error_handling/` | ✅ *Representing Errors* · *Propagating Errors* |
 | 5 | Project Structure | `src/project_structure/` | ✅ *Features* · *Workspaces* · *Project Configuration* · *Conditional Compilation* · *Versioning* |
 | 6 | Testing | `src/testing/` | ✅ *Rust Testing Mechanisms* · *Additional Testing Tools* |
-| 7 | Macros | `src/macros/` | ⏳ *Declarative Macros* · *Procedural Macros* not started |
+| 7 | Macros | `src/macros/` | ✅ *Declarative Macros* · *Procedural Macros* |
 | 8 | Asynchronous Programming | `src/asynchronous_programming/` | not started |
 | 9 | Unsafe Code | `src/unsafe_code/` | not started |
 | 10 | Concurrency (and Parallelism) | `src/concurrency/` | not started |

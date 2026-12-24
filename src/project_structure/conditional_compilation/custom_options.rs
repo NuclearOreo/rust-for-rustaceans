@@ -11,12 +11,16 @@
 //! > dependencies.
 //!
 //! Modern rustc warns on `cfg` names it does not know (`unexpected_cfgs`), so
-//! this crate declares the custom option in its manifest without enabling it:
+//! this crate's `build.rs` declares the custom option without enabling it:
 //!
-//! ```toml
-//! [lints.rust]
-//! unexpected_cfgs = { level = "warn", check-cfg = ['cfg(ci)'] }
+//! ```text
+//! fn main() {
+//!     println!("cargo::rustc-check-cfg=cfg(ci)");
+//! }
 //! ```
+//!
+//! (The manifest alternative is
+//! `[lints.rust] unexpected_cfgs = { level = "warn", check-cfg = ['cfg(ci)'] }`.)
 //!
 //! The demo below compiles both branches and adapts to whichever build Cargo
 //! chose:
