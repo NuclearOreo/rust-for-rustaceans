@@ -150,7 +150,18 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           └── how_do_they_work.rs  # Listing 7-7, TokenStream/Display/extend, spans, compile_error!, hygiene
 │   └── asynchronous_programming/  # Ch. 8 — Asynchronous Programming
 │       ├── mod.rs
-│       └── whats_the_deal_with_asynchrony.rs  # Listings 8-1/8-2; blocking vs Poll/future, concurrency vs parallelism, threads and Arc<Mutex>
+│       ├── whats_the_deal_with_asynchrony/  # "What's the Deal with Asynchrony?"
+│       │   ├── mod.rs
+│       │   ├── synchronous_interfaces.rs   # blocking interfaces; one operation at a time
+│       │   ├── multithreading.rs           # concurrency vs parallelism; Rc/Cell/RefCell → Arc<Mutex>
+│       │   ├── asynchronous_interfaces.rs  # Listing 8-1 Poll<T>; polling two sources in a loop
+│       │   └── standardized_polling.rs     # Listing 8-2 simplified Future; fused futures
+│       └── ergonomic_futures/  # "Ergonomic Futures"
+│           ├── mod.rs
+│           ├── manual_and_async.rs  # Listings 8-3 to 8-5; async forward vs manual Forward<T> state machine
+│           ├── generators.rs        # Listing 8-6; yield is unstable, persisted locals, generator size
+│           ├── pin_and_unpin.rs     # Listings 8-8 to 8-11; Pin/Unpin, Box exception, pin_mut!, std::pin::pin!
+│           └── back_to_the_future.rs  # Listings 8-7/8-12; self-referential !Unpin futures and hidden .await pinning
 ├── tests/
 │   ├── integration_harness.rs  # integration test: separate crate, sees the library compiled without cfg(test)
 │   └── harnessless.rs          # Listing 6-1: [[test]] harness = false, own fn main
@@ -241,7 +252,7 @@ Conventions used here:
 | 5 | Project Structure | `src/project_structure/` | ✅ *Features* · *Workspaces* · *Project Configuration* · *Conditional Compilation* · *Versioning* |
 | 6 | Testing | `src/testing/` | ✅ *Rust Testing Mechanisms* · *Additional Testing Tools* |
 | 7 | Macros | `src/macros/` | ✅ *Declarative Macros* · *Procedural Macros* |
-| 8 | Asynchronous Programming | `src/asynchronous_programming/` | ⏳ *What’s the Deal with Asynchrony?* |
+| 8 | Asynchronous Programming | `src/asynchronous_programming/` | ⏳ *What’s the Deal with Asynchrony?* · *Ergonomic Futures* |
 | 9 | Unsafe Code | `src/unsafe_code/` | not started |
 | 10 | Concurrency (and Parallelism) | `src/concurrency/` | not started |
 | 11 | Foreign Function Interfaces | `src/foreign_function_interfaces/` | not started |
@@ -256,4 +267,4 @@ Directories are listed as they will be named when created; `foundation/`, `types
 
 - `book/` is committed so the reference text is available offline and greppable, e.g. `grep -n "Lifetime Variance" book/Rust_for_Rustaceans.md`. It's the author's copyrighted work — for personal study only, no redistribution.
 - Chapters are largely independent. *Foundations* and *Types* underpin everything else, so resist skipping them even if they feel familiar.
-- *Asynchronous Programming*, *Unsafe Code*, and *Rust Without the Standard Library* will eventually want extra dependencies (`tokio`, `miri`, `cross`). Add them to `Cargo.toml` when you get there rather than now. Chapter 8's first section, *What’s the Deal with Asynchrony?*, stays dependency-free: it uses `std::task::Poll`, scoped threads, channels, and `Arc<Mutex<_>>` directly.
+- *Asynchronous Programming*, *Unsafe Code*, and *Rust Without the Standard Library* will eventually want extra dependencies (`tokio`, `miri`, `cross`). Add them to `Cargo.toml` when you get there rather than now. Chapter 8's first two sections, *What’s the Deal with Asynchrony?* and *Ergonomic Futures*, stay dependency-free: they use `std::task::Poll`, scoped threads, channels, `Arc<Mutex<_>>`, and the real `std::future::Future` trait polled with `Waker::noop()`.
