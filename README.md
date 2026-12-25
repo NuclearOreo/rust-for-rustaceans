@@ -133,7 +133,7 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           ├── test_generation.rs  # Arbitrary model, Listing 6-7 fuzz target, oracle property test, operation shrinking
 │           ├── test_augmentation.rs  # Listing 6-8 no_run, Miri's detects, Loom-style schedule enumeration
 │           └── performance_testing.rs  # Listings 6-9 to 6-11: black_box, percentiles, measured region excludes I/O
-│   └── macros/           # Ch. 7 — Macros
+│   ├── macros/           # Ch. 7 — Macros
 │       ├── mod.rs
 │       ├── declarative_macros/  # "Declarative Macros"
 │       │   ├── mod.rs
@@ -148,6 +148,9 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │           ├── the_cost_of_procedural_macros.rs  # compile-time cost model
 │           ├── so_you_think_you_want_a_macro.rs  # when to use each flavor; four attribute use cases
 │           └── how_do_they_work.rs  # Listing 7-7, TokenStream/Display/extend, spans, compile_error!, hygiene
+│   └── asynchronous_programming/  # Ch. 8 — Asynchronous Programming
+│       ├── mod.rs
+│       └── whats_the_deal_with_asynchrony.rs  # Listings 8-1/8-2; blocking vs Poll/future, concurrency vs parallelism, threads and Arc<Mutex>
 ├── tests/
 │   ├── integration_harness.rs  # integration test: separate crate, sees the library compiled without cfg(test)
 │   └── harnessless.rs          # Listing 6-1: [[test]] harness = false, own fn main
@@ -238,14 +241,14 @@ Conventions used here:
 | 5 | Project Structure | `src/project_structure/` | ✅ *Features* · *Workspaces* · *Project Configuration* · *Conditional Compilation* · *Versioning* |
 | 6 | Testing | `src/testing/` | ✅ *Rust Testing Mechanisms* · *Additional Testing Tools* |
 | 7 | Macros | `src/macros/` | ✅ *Declarative Macros* · *Procedural Macros* |
-| 8 | Asynchronous Programming | `src/asynchronous_programming/` | not started |
+| 8 | Asynchronous Programming | `src/asynchronous_programming/` | ⏳ *What’s the Deal with Asynchrony?* |
 | 9 | Unsafe Code | `src/unsafe_code/` | not started |
 | 10 | Concurrency (and Parallelism) | `src/concurrency/` | not started |
 | 11 | Foreign Function Interfaces | `src/foreign_function_interfaces/` | not started |
 | 12 | Rust Without the Standard Library | `src/rust_without_the_standard_library/` | not started |
 | 13 | The Rust Ecosystem | `src/rust_ecosystem/` | not started |
 
-Directories are listed as they will be named when created; `foundation/`, `types/`, `designing_interfaces/`, `error_handling/`, `project_structure/`, `testing/`, and `macros/` exist so far. Update the status column as you go: ⏳ in progress, ✅ done, ⏭️ skipped.
+Directories are listed as they will be named when created; `foundation/`, `types/`, `designing_interfaces/`, `error_handling/`, `project_structure/`, `testing/`, `macros/`, and `asynchronous_programming/` exist so far. Update the status column as you go: ⏳ in progress, ✅ done, ⏭️ skipped.
 
 ## Notes
 
@@ -253,4 +256,4 @@ Directories are listed as they will be named when created; `foundation/`, `types
 
 - `book/` is committed so the reference text is available offline and greppable, e.g. `grep -n "Lifetime Variance" book/Rust_for_Rustaceans.md`. It's the author's copyrighted work — for personal study only, no redistribution.
 - Chapters are largely independent. *Foundations* and *Types* underpin everything else, so resist skipping them even if they feel familiar.
-- *Asynchronous Programming*, *Unsafe Code*, and *Rust Without the Standard Library* will eventually want extra dependencies (`tokio`, `miri`, `cross`). Add them to `Cargo.toml` when you get there rather than now.
+- *Asynchronous Programming*, *Unsafe Code*, and *Rust Without the Standard Library* will eventually want extra dependencies (`tokio`, `miri`, `cross`). Add them to `Cargo.toml` when you get there rather than now. Chapter 8's first section, *What’s the Deal with Asynchrony?*, stays dependency-free: it uses `std::task::Poll`, scoped threads, channels, and `Arc<Mutex<_>>` directly.

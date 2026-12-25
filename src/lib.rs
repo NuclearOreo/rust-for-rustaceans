@@ -3,6 +3,7 @@
 //! Each chapter gets a module; each section within it gets a file. Items are
 //! public so that their `compile_fail` doctests are collected by `cargo test`.
 
+pub mod asynchronous_programming;
 pub mod designing_interfaces;
 pub mod error_handling;
 pub mod foundation;
