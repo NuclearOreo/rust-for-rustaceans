@@ -20,7 +20,7 @@
 //! | *What’s the Deal with Asynchrony?* | [`whats_the_deal_with_asynchrony`] | covered: synchronous vs asynchronous interfaces, `Poll`, `Future`, threads, concurrency vs parallelism |
 //! | *Ergonomic Futures* | [`ergonomic_futures`] | covered: Listings 8-3 to 8-12; manual vs `async`/`await` state machines, generator sizes, `Pin`, `Unpin`, `pin_mut!` |
 //! | *Going to Sleep* | [`going_to_sleep`] | covered: Listing 8-13 `Context`/`Waker`, poll contract, leaf futures, reactor, runnable tasks, subexecutors, and blocking in async code |
-//! | *Tying It All Together with spawn* | — | not started |
+//! | *Tying It All Together with spawn* | [`tying_it_all_together_with_spawn`] | covered: Listings 8-14 to 8-16; sequential vs manual-executor vs spawned client tasks, stopping an executor, and `Send` task futures |
 //!
 //! # Dependency-free modeling
 //!
@@ -30,8 +30,11 @@
 //! [`std::future::Future`] trait for its `async`/`await` demos (polled with a
 //! no-op waker), plus a local `Pin`-based trait for Listing 8-8. *Going to
 //! Sleep* introduces `Context` and `Waker`, using `std::task::Wake` plus
-//! deterministic executor/reactor/queue models.
+//! deterministic executor/reactor/queue models. *Tying It All Together with
+//! spawn* adds a deterministic server/listener model and a model executor that
+//! multiplexes a root task with spawned client tasks.
 
 pub mod ergonomic_futures;
 pub mod going_to_sleep;
+pub mod tying_it_all_together_with_spawn;
 pub mod whats_the_deal_with_asynchrony;

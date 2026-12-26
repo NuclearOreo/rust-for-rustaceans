@@ -162,13 +162,18 @@ This repo is not a reimplementation of the book. It's a scratchpad where each ch
 │       │   ├── generators.rs        # Listing 8-6; yield is unstable, persisted locals, generator size
 │       │   ├── pin_and_unpin.rs     # Listings 8-8 to 8-11; Pin/Unpin, Box exception, pin_mut!, std::pin::pin!
 │       │   └── back_to_the_future.rs  # Listings 8-7/8-12; self-referential !Unpin futures and hidden .await pinning
-│       └── going_to_sleep/  # "Going to Sleep"
+│       ├── going_to_sleep/  # "Going to Sleep"
+│       │   ├── mod.rs
+│       │   ├── waking_up.rs            # Listing 8-13 Context/Waker; executor-defined wake/clone/drop
+│       │   ├── poll_contract.rs        # leaf channel future, reactor model, passthrough inheritance
+│       │   ├── waking_is_a_misnomer.rs # wake marks one task runnable; bouncing tasks keep executor awake
+│       │   ├── tasks_and_subexecutors.rs  # per-task wakers; select wraps wakers and polls only woken child
+│       │   └── blocking_in_async_code.rs  # blocking poll starves peers; thread offload + channel wake
+│       └── tying_it_all_together_with_spawn/  # "Tying It All Together with spawn"
 │           ├── mod.rs
-│           ├── waking_up.rs            # Listing 8-13 Context/Waker; executor-defined wake/clone/drop
-│           ├── poll_contract.rs        # leaf channel future, reactor model, passthrough inheritance
-│           ├── waking_is_a_misnomer.rs # wake marks one task runnable; bouncing tasks keep executor awake
-│           ├── tasks_and_subexecutors.rs  # per-task wakers; select wraps wakers and polls only woken child
-│           └── blocking_in_async_code.rs  # blocking poll starves peers; thread offload + channel wake
+│           ├── sequential_server.rs  # Listing 8-14; handle_client.await handles one client at a time
+│           ├── manual_executor.rs    # Listing 8-15; clients in a Vec, busy-polled by the server loop
+│           └── spawn.rs              # Listing 8-16; spawned tasks multiplexed, stopped, and Send-checked
 ├── tests/
 │   ├── integration_harness.rs  # integration test: separate crate, sees the library compiled without cfg(test)
 │   └── harnessless.rs          # Listing 6-1: [[test]] harness = false, own fn main
@@ -259,14 +264,14 @@ Conventions used here:
 | 5 | Project Structure | `src/project_structure/` | ✅ *Features* · *Workspaces* · *Project Configuration* · *Conditional Compilation* · *Versioning* |
 | 6 | Testing | `src/testing/` | ✅ *Rust Testing Mechanisms* · *Additional Testing Tools* |
 | 7 | Macros | `src/macros/` | ✅ *Declarative Macros* · *Procedural Macros* |
-| 8 | Asynchronous Programming | `src/asynchronous_programming/` | ⏳ *What’s the Deal with Asynchrony?* · *Ergonomic Futures* · *Going to Sleep* |
+| 8 | Asynchronous Programming | `src/asynchronous_programming/` | ✅ *What’s the Deal with Asynchrony?* · *Ergonomic Futures* · *Going to Sleep* · *Tying It All Together with spawn* |
 | 9 | Unsafe Code | `src/unsafe_code/` | not started |
 | 10 | Concurrency (and Parallelism) | `src/concurrency/` | not started |
 | 11 | Foreign Function Interfaces | `src/foreign_function_interfaces/` | not started |
 | 12 | Rust Without the Standard Library | `src/rust_without_the_standard_library/` | not started |
 | 13 | The Rust Ecosystem | `src/rust_ecosystem/` | not started |
 
-Directories are listed as they will be named when created; `foundation/`, `types/`, `designing_interfaces/`, `error_handling/`, `project_structure/`, `testing/`, `macros/`, and `asynchronous_programming/` exist so far. Update the status column as you go: ⏳ in progress, ✅ done, ⏭️ skipped.
+Directories are listed as they will be named when created; `foundation/`, `types/`, `designing_interfaces/`, `error_handling/`, `project_structure/`, `testing/`, `macros/`, and `asynchronous_programming/` exist so far. Chapter 8 is complete. Update the status column as you go: ⏳ in progress, ✅ done, ⏭️ skipped.
 
 ## Notes
 
@@ -274,4 +279,4 @@ Directories are listed as they will be named when created; `foundation/`, `types
 
 - `book/` is committed so the reference text is available offline and greppable, e.g. `grep -n "Lifetime Variance" book/Rust_for_Rustaceans.md`. It's the author's copyrighted work — for personal study only, no redistribution.
 - Chapters are largely independent. *Foundations* and *Types* underpin everything else, so resist skipping them even if they feel familiar.
-- *Asynchronous Programming*, *Unsafe Code*, and *Rust Without the Standard Library* will eventually want extra dependencies (`tokio`, `miri`, `cross`). Add them to `Cargo.toml` when you get there rather than now. Chapter 8's implemented sections stay dependency-free: they use `std::task::{Poll, Context, Waker, Wake}`, scoped threads, channels, `Arc<Mutex<_>>`, deterministic executor/reactor models, and the real `std::future::Future` trait.
+- *Asynchronous Programming*, *Unsafe Code*, and *Rust Without the Standard Library* will eventually want extra dependencies (`tokio`, `miri`, `cross`). Add them to `Cargo.toml` when you get there rather than now. Chapter 8 is complete without dependencies: it uses `std::task::{Poll, Context, Waker, Wake}`, scoped threads, channels, `Arc<Mutex<_>>`, deterministic executor/reactor/server models, and the real `std::future::Future` trait. Next is Chapter 9, *Unsafe Code*.
