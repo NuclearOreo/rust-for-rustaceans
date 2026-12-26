@@ -19,7 +19,7 @@
 //! | --- | --- | --- |
 //! | *What’s the Deal with Asynchrony?* | [`whats_the_deal_with_asynchrony`] | covered: synchronous vs asynchronous interfaces, `Poll`, `Future`, threads, concurrency vs parallelism |
 //! | *Ergonomic Futures* | [`ergonomic_futures`] | covered: Listings 8-3 to 8-12; manual vs `async`/`await` state machines, generator sizes, `Pin`, `Unpin`, `pin_mut!` |
-//! | *Going to Sleep* | — | not started |
+//! | *Going to Sleep* | [`going_to_sleep`] | covered: Listing 8-13 `Context`/`Waker`, poll contract, leaf futures, reactor, runnable tasks, subexecutors, and blocking in async code |
 //! | *Tying It All Together with spawn* | — | not started |
 //!
 //! # Dependency-free modeling
@@ -28,8 +28,10 @@
 //! uses [`std::task::Poll`] directly for Listing 8-1 and models Listing 8-2's
 //! simplified `Future` trait locally. *Ergonomic Futures* uses the real
 //! [`std::future::Future`] trait for its `async`/`await` demos (polled with a
-//! no-op waker), plus a local `Pin`-based trait for Listing 8-8 before
-//! `Context` is introduced in *Going to Sleep*.
+//! no-op waker), plus a local `Pin`-based trait for Listing 8-8. *Going to
+//! Sleep* introduces `Context` and `Waker`, using `std::task::Wake` plus
+//! deterministic executor/reactor/queue models.
 
 pub mod ergonomic_futures;
+pub mod going_to_sleep;
 pub mod whats_the_deal_with_asynchrony;

@@ -94,5 +94,4 @@ mod test {
     fn polling_two_sources_in_a_loop_needs_no_threads_runs() {
         polling_two_sources_in_a_loop_needs_no_threads();
     }
-
 }

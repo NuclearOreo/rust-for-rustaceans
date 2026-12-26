@@ -116,5 +116,4 @@ mod test {
     fn listing_8_12_await_pins_the_awaited_future_for_you_runs() {
         listing_8_12_await_pins_the_awaited_future_for_you();
     }
-
 }

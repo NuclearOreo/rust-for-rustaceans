@@ -168,5 +168,4 @@ mod test {
     fn polling_a_resolved_one_shot_future_may_panic_runs() {
         polling_a_resolved_one_shot_future_may_panic();
     }
-
 }

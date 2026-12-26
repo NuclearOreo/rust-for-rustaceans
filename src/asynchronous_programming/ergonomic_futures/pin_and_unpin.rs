@@ -290,5 +290,4 @@ mod test {
     fn listing_8_11_pin_mut_pins_to_the_stack_runs() {
         listing_8_11_pin_mut_pins_to_the_stack();
     }
-
 }

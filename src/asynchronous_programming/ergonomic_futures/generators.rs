@@ -163,5 +163,4 @@ mod test {
     fn generator_size_includes_locals_and_awaited_futures_runs() {
         generator_size_includes_locals_and_awaited_futures();
     }
-
 }

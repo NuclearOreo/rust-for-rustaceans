@@ -65,5 +65,4 @@ mod test {
     fn synchronous_interface_blocks_until_the_operation_completes_runs() {
         synchronous_interface_blocks_until_the_operation_completes();
     }
-
 }

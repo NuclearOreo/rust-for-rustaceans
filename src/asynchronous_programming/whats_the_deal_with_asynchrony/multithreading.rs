@@ -161,5 +161,4 @@ mod test {
     fn parallelism_moves_shared_state_to_arc_and_mutex_runs() {
         parallelism_moves_shared_state_to_arc_and_mutex();
     }
-
 }
